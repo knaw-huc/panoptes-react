@@ -46,6 +46,11 @@ function FacetRendering({facet}: { facet: Facet }) {
 
 function RangeFacetRendering({facet}: { facet: RangeFacet }) {
     const {terms} = useRangeFacet(facet.property);
+
+    if (terms.length == 0) {
+        return null;
+    }
+
     return (
         <HookedNumericRangeFacet facetKey={facet.property}
                                  min={terms[0].start as number}
@@ -74,6 +79,10 @@ function TreeFacetRendering({facet}: { facet: TreeFacet }) {
 
 function HistogramFacetRendering({facet, type = 'numeric'}: { facet: HistogramFacet, type: string }) {
     const {terms} = useRangeFacet(facet.property);
+
+    if (terms.length == 0) {
+        return null;
+    }
 
     if (type == 'numeric') {
         return (
